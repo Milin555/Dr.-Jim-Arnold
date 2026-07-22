@@ -38,6 +38,10 @@
             scroll-behavior: smooth;
         }
 
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-primary);
@@ -1840,6 +1844,8 @@
             .hamburger { display: flex; }
 
             .hero-sec { padding: 100px 18px 50px; gap: 28px; }
+            .hero-sec > div > div { justify-content: center; }
+            .btn-gold, .btn-secondary, .btn-outline-gold, .site-btn { min-height: 46px; justify-content: center; }
             .hero-title { font-size: 32px; letter-spacing: -0.5px; line-height: 1.15; }
             .hero-desc { font-size: 15px; }
             .timer-box { padding: 16px 14px; }
