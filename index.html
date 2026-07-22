@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Dr. Jim Arnold, DDS | Dentist. Mentor. Equity Architect.</title>
+    <meta name="description" content="Official personal authority hub of Dr. Jim Arnold, DDS. AACD Accredited Fellow, Founder & CEO of Foundation Dental Alliance."/>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --bg-surface: #0e121a;
+            --bg-card: #141924;
+            --gold-accent: #c59b60;
+            --gold-hover: #b3884d;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(197, 155, 96, 0.35);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --emerald-badge: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* ELEGANT SPARK LUXURY PRELOADER */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #040508;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s ease;
+        }
+
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-logo-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preloader-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2.5px solid var(--gold-accent);
+            box-shadow: 0 0 40px rgba(197, 155, 96, 0.4);
+            animation: logoZoomPulse 2.2s infinite ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .preloader-orbit-ring {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            border: 1.5px dashed var(--gold-accent);
+            opacity: 0.8;
+            animation: spinRing 6s linear infinite;
+        }
+
+        .preloader-orbit-ring::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--gold-accent), 0 0 24px var(--gold-accent), 0 0 36px #ffffff;
+            transform: translateX(-50%);
+        }
+
+        @keyframes logoZoomPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(197, 155, 96, 0.3); }
+            50% { transform: scale(1.06); box-shadow: 0 0 55px rgba(197, 155, 96, 0.6); }
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .preloader-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .preloader-sub {
+            font-size: 11px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .preloader-bar {
+            width: 160px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preloader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--gold-accent);
+            border-radius: 2px;
+            transition: width 1.8s ease-in-out;
+        }
+
+        /* ===========================
+           RESPONSIVE HEADER & NAV
+        =========================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(7, 9, 14, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .brand-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 1.5px solid var(--gold-accent);
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        /* HAMBURGER MOBILE MENU */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            background: none;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 200;
+            flex-shrink: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Mobile nav drawer */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 73px;
+            left: 0;
+            width: 100%;
+            background: rgba(7, 9, 14, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 99;
+            padding: 20px 24px 28px;
+            flex-direction: column;
+            gap: 6px;
+            transform: translateY(-10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .mobile-nav-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-nav-link:last-child { border-bottom: none; }
+
+        .mobile-nav-link:hover, .mobile-nav-link:active { color: var(--gold-accent); }
+
+        .mobile-nav-cta {
+            margin-top: 12px;
+            background: var(--gold-accent);
+            color: #07090e;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* BUTTON STYLES */
+        .btn-gold {
+            background: var(--gold-accent);
+            color: #07090e;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold-accent);
+        }
+
+        .btn-outline-gold {
+            background: rgba(197, 155, 96, 0.08);
+            color: var(--gold-accent);
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border-gold);
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold-accent);
+            color: #07090e;
+        }
+
+        /* HERO SECTION */
+        .hero-sec {
+            min-height: 100vh;
+            padding: 160px 40px 100px;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 58px;
+            line-height: 1.08;
+            font-weight: 900;
+            margin-bottom: 22px;
+            letter-spacing: -1.4px;
+            color: #ffffff;
+        }
+
+        .hero-title span {
+            color: var(--gold-accent);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        /* COUNTDOWN TIMER COMPONENT */
+        .timer-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-bottom: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .timer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timer-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-clock {
+            display: flex;
+            gap: 20px;
+        }
+
+        .timer-unit {
+            text-align: center;
+        }
+
+        .timer-val {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: #ffffff;
+        }
+
+        .timer-lbl {
+            font-size: 9.5px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timer-date-bottom {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .timer-date-bottom i {
+            color: var(--gold-accent);
+        }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 22px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .stat-num span {
+            color: var(--gold-accent);
+        }
+
+        .stat-lbl {
+            font-size: 10.5px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* CLEAN AUTHENTIC HERO PORTRAIT FRAME */
+        .hero-media-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            background: var(--bg-surface);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.65);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 640px;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .hero-media-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(7, 9, 14, 0.95) 45%, transparent 100%);
+        }
+
+        .hero-quote {
+            font-size: 15.5px;
+            font-style: italic;
+            color: #f8fafc;
+            margin-bottom: 6px;
+            line-height: 1.55;
+            font-weight: 400;
+        }
+
+        .hero-quote-author {
+            font-size: 11.5px;
+            color: var(--gold-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* EXECUTIVE SLOGAN BANNER */
+        .slogan-banner-sec {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 24px 40px;
+            text-align: center;
+        }
+
+        .slogan-banner-text {
+            font-size: 15px;
+            color: #f1f5f9;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .slogan-banner-text span {
+            color: var(--gold-accent);
+            font-weight: 700;
+        }
+
+        /* Container & Section Headers */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sec-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 55px;
+        }
+
+        .sec-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .sec-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+
+        .sec-desc {
+            color: var(--text-secondary);
+            font-size: 15.5px;
+        }
+
+        /* LUXURY PRESS STRIP */
+        .press-strip-sec {
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 30px 40px;
+        }
+
+        .press-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            opacity: 0.75;
+        }
+
+        .press-item {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .press-item i {
+            color: var(--gold-accent);
+            font-size: 16px;
+        }
+
+        /* About Section */
+        .about-sec {
+            padding: 110px 40px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            aspect-ratio: 4/5;
+            height: 540px;
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .about-flow-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .about-flow-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .about-flow-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .flow-icon {
+            font-size: 22px;
+            color: var(--gold-accent);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .flow-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .flow-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* FLUID EDITORIAL PILLARS SECTION */
+        .pillars-sec {
+            padding: 110px 40px;
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .pillars-editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px 70px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .pillar-editorial-item {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--border-gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pillar-big-num {
+            font-size: 42px;
+            font-weight: 900;
+            font-family: 'Outfit', sans-serif;
+            color: rgba(197, 155, 96, 0.4);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .pillar-item-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .pillar-item-desc {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* UNBOXED FLUID EXECUTIVE FACULTY ROSTER */
+        .team-sec {
+            padding: 120px 40px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .team-editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px 70px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .team-member-item {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .team-member-item:nth-last-child(-n+2) {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .team-portrait {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--gold-accent);
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .team-info-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-member-name {
+            font-size: 21px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.4px;
+            margin-bottom: 2px;
+        }
+
+        .team-member-role {
+            font-size: 11.5px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .team-member-bio {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
+        .team-member-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .team-tag {
+            font-size: 11px;
+            color: #cbd5e1;
+            background: rgba(197, 155, 96, 0.08);
+            border: 1px solid var(--border-gold);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* 10/10 EXECUTIVE TESTIMONIAL SPOTLIGHT (TRUSTED BY AMBITIOUS PRACTICE OWNERS) */
+        .alumni-sec {
+            padding: 120px 40px;
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .alumni-spotlight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .alumni-spotlight-item {
+            position: relative;
+            padding: 34px 30px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--gold-accent);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .alumni-spotlight-item:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+        }
+
+        .alumni-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .alumni-stars {
+            color: var(--gold-accent);
+            font-size: 13px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .alumni-quote-mark {
+            font-size: 22px;
+            color: var(--gold-accent);
+            opacity: 0.85;
+            margin-bottom: 10px;
+        }
+
+        .alumni-spotlight-text {
+            font-size: 15px;
+            color: #f1f5f9;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .alumni-author-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .alumni-author-img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--gold-accent);
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+        }
+
+        .alumni-author-name {
+            font-size: 17.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 2px;
+            letter-spacing: -0.3px;
+        }
+
+        .alumni-author-title {
+            font-size: 12px;
+            color: var(--gold-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .alumni-result-badge {
+            font-size: 11.5px;
+            color: var(--emerald-badge);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 6px 14px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .alumni-trust-footer {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 36px;
+            flex-wrap: wrap;
+            padding: 20px 32px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .alumni-trust-item {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alumni-trust-item i {
+            color: var(--gold-accent);
+            font-size: 15px;
+        }
+
+        .alumni-trust-item strong {
+            color: #ffffff;
+        }
+
+        /* 10/10 EXECUTIVE WEBSITES SHOWCASE */
+        .official-sites-sec {
+            padding: 120px 40px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .site-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--gold-accent);
+            border-radius: 18px;
+            padding: 36px 32px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .site-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+        }
+
+        .site-card-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .site-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: rgba(197, 155, 96, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .site-badge {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--gold-accent);
+            background: rgba(197, 155, 96, 0.08);
+            border: 1px solid var(--border-gold);
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .site-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .site-desc {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .site-highlights {
+            list-style: none;
+            margin-bottom: 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .site-highlights li {
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .site-highlights li i {
+            color: var(--emerald-badge);
+            font-size: 12px;
+        }
+
+        .site-btn {
+            background: rgba(197, 155, 96, 0.08);
+            color: var(--gold-accent);
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-gold);
+            transition: all 0.25s ease;
+        }
+
+        .site-card:hover .site-btn {
+            background: var(--gold-accent);
+            color: #07090e;
+            border-color: var(--gold-accent);
+        }
+
+        /* GALLERY SECTION */
+        .gallery-sec {
+            padding: 110px 40px;
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            height: 320px;
+            background: #000;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item img.img-catamaran { object-position: center 25%; }
+        .gallery-item img.img-dinner { object-position: center 10%; }
+        .gallery-item img.img-sunset { object-position: center 30%; }
+        .gallery-item img.img-villa { object-position: center center; }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(7, 9, 14, 0.95) 15%, transparent 100%);
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.2px;
+        }
+
+        /* ECOSYSTEM SECTION */
+        .eco-sec {
+            padding: 110px 40px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active {
+            background: var(--gold-accent);
+            color: #07090e;
+            border: 1px solid var(--gold-accent);
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .eco-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 50px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .eco-h3 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .eco-p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .feature-list li {
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f1f5f9;
+        }
+
+        .feature-list li i {
+            color: var(--gold-accent);
+            font-size: 15px;
+        }
+
+        .eco-media-box {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            width: 100%;
+            height: 380px;
+            background: #000;
+        }
+
+        .eco-media-box video, .eco-media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        /* INSTAGRAM REEL VERTICAL TALL VIDEO CARDS */
+        .video-sec {
+            padding: 110px 40px;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .reel-video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 32px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .reel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .reel-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-gold);
+        }
+
+        .reel-video-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9/14;
+            background: #000;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .reel-video-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.35s ease;
+        }
+
+        .reel-card:hover .reel-video-box img {
+            transform: scale(1.04);
+        }
+
+        .play-btn-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s ease;
+            z-index: 10;
+        }
+
+        .reel-card:hover .play-btn-center {
+            transform: translate(-50%, -50%) scale(1.12);
+            background: var(--gold-accent);
+            color: #07090e;
+        }
+
+        .reel-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .reel-title {
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .reel-sub {
+            font-size: 12px;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Calculator Tool */
+        .calc-sec {
+            padding: 110px 40px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .calc-card {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 44px;
+        }
+
+        .slider-wrap {
+            margin: 28px 0;
+        }
+
+        .slider-hdr {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .slider-val {
+            color: var(--gold-accent);
+            font-weight: 800;
+            font-size: 16.5px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #1e293b;
+            outline: none;
+            accent-color: var(--gold-accent);
+        }
+
+        .calc-res-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .calc-res-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .calc-res-box.featured {
+            background: rgba(197, 155, 96, 0.1);
+            border-color: var(--border-gold);
+        }
+
+        .res-lbl {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .res-num {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 4px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .calc-res-box.featured .res-num {
+            color: var(--gold-accent);
+        }
+
+        .res-sub {
+            font-size: 11.5px;
+            color: var(--emerald-badge);
+            font-weight: 700;
+        }
+
+        /* INTERACTIVE ACCORDION FAQ SECTION */
+        .faq-sec {
+            padding: 110px 40px;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .faq-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 16px;
+        }
+
+        .faq-accordion-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .faq-accordion-item[open] {
+            border-color: var(--border-gold);
+        }
+
+        .faq-accordion-header {
+            padding: 22px 28px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+            user-select: none;
+        }
+
+        .faq-accordion-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-icon-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(197, 155, 96, 0.1);
+            color: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: transform 0.3s ease, background 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-accordion-item[open] .faq-icon-toggle {
+            transform: rotate(45deg);
+            background: var(--gold-accent);
+            color: #07090e;
+        }
+
+        .faq-accordion-body {
+            padding: 0 28px 26px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: -6px;
+            padding-top: 18px;
+        }
+
+        /* PROFESSIONAL MULTI-COLUMN FOOTER */
+        .footer {
+            background: #040508;
+            border-top: 1px solid var(--border-subtle);
+            padding: 80px 40px 40px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--gold-accent);
+        }
+
+        .footer-brand-name {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-icon-btn:hover {
+            color: #fff;
+            border-color: var(--gold-accent);
+            background: rgba(197, 155, 96, 0.12);
+        }
+
+        .footer-col-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-accent);
+        }
+
+        .footer-contact-item {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact-item i {
+            color: var(--gold-accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-body {
+            background: #111520;
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 36px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: #181e2c;
+            border: 1px solid var(--border-subtle);
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold-accent);
+        }
+
+        /* LIGHTBOX INSTAGRAM REEL STORY VIEWER MODAL */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .video-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .video-modal-content {
+            width: 90%;
+            max-width: 420px;
+            height: 85vh;
+            max-height: 750px;
+            position: relative;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .video-modal-content video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .video-modal-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ===========================
+           RESPONSIVE BREAKPOINTS
+        =========================== */
+
+        /* Tablet (max 1100px) */
+        @media (max-width: 1100px) {
+            .hero-sec { grid-template-columns: 1fr 1fr; gap: 40px; padding: 140px 28px 80px; }
+            .hero-title { font-size: 46px; }
+            .sites-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+            .footer-grid > *:last-child { grid-column: 1 / -1; }
+        }
+
+        /* Tablet (max 992px) */
+        @media (max-width: 992px) {
+            .header { padding: 14px 24px; }
+            .nav-links { gap: 18px; }
+            .nav-link { font-size: 13px; }
+            .eco-grid { grid-template-columns: 1fr; padding: 36px; gap: 32px; }
+            .eco-media-box { height: 280px; }
+            .hero-sec { grid-template-columns: 1fr; padding: 120px 28px 60px; text-align: center; }
+            .hero-img { height: 420px; }
+            .hero-desc { font-size: 16px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-img-wrap { height: 340px; }
+            .pillars-editorial-grid { grid-template-columns: 1fr; gap: 36px; }
+            .team-editorial-grid { grid-template-columns: 1fr; gap: 36px; }
+            .alumni-spotlight-grid { grid-template-columns: 1fr; gap: 24px; }
+            .sites-grid { grid-template-columns: 1fr; gap: 20px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .reel-video-grid { grid-template-columns: repeat(2, 1fr); }
+            .calc-res-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+
+        /* Mobile (max 768px) */
+        @media (max-width: 768px) {
+            .header { padding: 12px 18px; }
+            .brand-avatar { width: 38px; height: 38px; }
+            .brand-name { font-size: 15px; }
+            .brand-sub { font-size: 9px; }
+            .nav-links { display: none !important; }
+            .header > div:last-child { display: none; } /* Hide CTA button */
+            .hamburger { display: flex; }
+
+            .hero-sec { padding: 100px 18px 50px; gap: 28px; }
+            .hero-title { font-size: 32px; letter-spacing: -0.5px; line-height: 1.15; }
+            .hero-desc { font-size: 15px; }
+            .timer-box { padding: 16px 14px; }
+            .timer-top { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .timer-title { font-size: 11px; }
+            .timer-clock { gap: 14px; }
+            .timer-val { font-size: 22px; }
+            .timer-date-bottom { flex-direction: column; font-size: 11px; gap: 10px; align-items: flex-start; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px; }
+            .stat-num { font-size: 22px; }
+            .stat-lbl { font-size: 9px; }
+
+            .sec-title { font-size: 26px; }
+            .sec-desc { font-size: 14px; }
+            .sec-header { margin-bottom: 36px; }
+
+            .about-sec { padding: 70px 18px; }
+            .about-img-wrap { height: 300px; }
+            .flow-title { font-size: 16px; }
+
+            .pillars-sec { padding: 70px 18px; }
+            .pillars-editorial-grid { gap: 28px; }
+            .pillar-item-title { font-size: 19px; }
+            .pillar-big-num { font-size: 34px; }
+
+            .team-sec { padding: 70px 18px; }
+            .team-editorial-grid { grid-template-columns: 1fr; gap: 28px; }
+            .team-member-item { flex-direction: column; text-align: center; align-items: center; }
+            .team-member-tags { justify-content: center; }
+            .team-portrait { width: 80px; height: 80px; }
+            .team-member-name { font-size: 18px; }
+
+            .alumni-sec { padding: 70px 18px; }
+            .alumni-spotlight-grid { grid-template-columns: 1fr; gap: 20px; }
+            .alumni-trust-footer { display: none; }
+
+            .official-sites-sec { padding: 70px 18px; }
+            .sites-grid { grid-template-columns: 1fr; gap: 18px; }
+            .site-card { padding: 26px 22px; }
+            .site-title { font-size: 19px; }
+
+            .gallery-sec { padding: 70px 18px; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 14px; }
+            .gallery-item { height: 240px; }
+
+            .eco-sec { padding: 70px 18px; }
+            .eco-grid { padding: 28px 20px; }
+            .eco-h3 { font-size: 24px; }
+            .tab-btn { padding: 10px 16px; font-size: 13px; }
+
+            .video-sec { padding: 70px 18px; }
+            .reel-video-grid { grid-template-columns: 1fr; max-width: 360px; }
+
+            .calc-sec { padding: 70px 18px; }
+            .calc-card { padding: 22px 16px; }
+            .res-num { font-size: 26px; }
+            .calc-res-grid { grid-template-columns: 1fr; gap: 12px; }
+
+            .faq-sec { padding: 70px 18px; }
+            .faq-accordion-header { font-size: 15px; padding: 18px 20px; }
+            .faq-accordion-body { padding: 0 20px 20px; font-size: 14px; }
+
+            .press-strip-sec { padding: 20px 18px; }
+            .press-grid { justify-content: center; gap: 14px; }
+            .press-item { font-size: 11px; }
+
+            .footer { padding: 60px 18px 28px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .footer-bottom { flex-direction: column; text-align: center; gap: 10px; }
+        }
+
+        /* Small Mobile (max 480px) */
+        @media (max-width: 480px) {
+            .hero-title { font-size: 28px; }
+            .hero-sec { padding: 90px 14px 44px; }
+            .timer-clock { gap: 10px; }
+            .timer-val { font-size: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 12px; }
+            .stat-num { font-size: 20px; }
+            .sec-title { font-size: 23px; }
+            .alumni-spotlight-item { padding: 24px 18px; }
+            .alumni-author-name { font-size: 15px; }
+            .site-card { padding: 22px 16px; }
+            .reel-video-grid { max-width: 100%; grid-template-columns: 1fr; }
+            .calc-card { padding: 18px 14px; }
+            .footer-grid { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ELEGANT SPARK LUXURY PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-logo-ring">
+            <div class="preloader-orbit-ring"></div>
+            <img src="https://www.foundationdentalalliance.com/images/fac-jim.jpg?v=3" alt="Dr. Jim Arnold" class="preloader-avatar">
+        </div>
+        <div class="preloader-title">Dr. Jim Arnold, DDS</div>
+        <div class="preloader-sub">Dentist & Equity Architect</div>
+        <div class="preloader-bar">
+            <div class="preloader-progress" id="loaderBar"></div>
+        </div>
+    </div>
+
+    <!-- RESPONSIVE HEADER NAVBAR -->
+    <header class="header">
+        <a href="#" class="brand">
+            <img src="https://www.foundationdentalalliance.com/images/fac-jim.jpg?v=3" alt="Dr. Jim Arnold" class="brand-avatar">
+            <div>
+                <div class="brand-name">Dr. Jim Arnold</div>
+                <div class="brand-sub">Dentist &amp; Equity Architect</div>
+            </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="nav-links">
+            <a href="#about" class="nav-link">Meet Dr. Arnold</a>
+            <a href="#pillars" class="nav-link">4 Pillars</a>
+            <a href="#official-sites" class="nav-link">Official Sites</a>
+            <a href="#team" class="nav-link">Faculty &amp; Alumni</a>
+            <a href="#gallery" class="nav-link">Santorini Retreat</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+
+        <div>
+            <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" class="btn-gold">
+                Book Advisory Call
+            </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Nav Drawer -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#about" class="mobile-nav-link" onclick="closeMobileNav()"><i class="fa-solid fa-user"></i> Meet Dr. Arnold</a>
+        <a href="#pillars" class="mobile-nav-link" onclick="closeMobileNav()"><i class="fa-solid fa-layer-group"></i> 4 Pillars</a>
+        <a href="#official-sites" class="mobile-nav-link" onclick="closeMobileNav()"><i class="fa-solid fa-globe"></i> Official Sites</a>
+        <a href="#team" class="mobile-nav-link" onclick="closeMobileNav()"><i class="fa-solid fa-users"></i> Faculty &amp; Alumni</a>
+        <a href="#gallery" class="mobile-nav-link" onclick="closeMobileNav()"><i class="fa-solid fa-images"></i> Santorini Retreat</a>
+        <a href="#faq" class="mobile-nav-link" onclick="closeMobileNav()"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+        <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" onclick="closeMobileNav();" class="mobile-nav-cta" style="text-align: center; display: block; text-decoration: none;">Book Advisory Call <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-sec">
+        <div>
+            <h1 class="hero-title">
+                30 Years. One Mission.<br/>
+                <span>Turn Dentists Into Equity Millionaires.</span>
+            </h1>
+
+            <p class="hero-desc">
+                Dr. Jim Arnold built, scaled, and sold premier practices before creating the system. Now he hands it to you — EBITDA mastery, luxury retreats, and exit strategies that command maximum price.
+            </p>
+
+            <!-- COUNTDOWN TIMER COMPONENT -->
+            <div class="timer-box">
+                <div class="timer-top">
+                    <div class="timer-title">
+                        <i class="fa-solid fa-plane-departure"></i> Santorini 2026 Retreat Starts In:
+                    </div>
+                    <div class="timer-clock">
+                        <div class="timer-unit">
+                            <div class="timer-val" id="t-days">67</div>
+                            <div class="timer-lbl">Days</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-val" id="t-hours">14</div>
+                            <div class="timer-lbl">Hours</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-val" id="t-mins">32</div>
+                            <div class="timer-lbl">Mins</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom-Left Date Badge with Outbound Link -->
+                <div class="timer-date-bottom">
+                    <div>
+                        <i class="fa-regular fa-calendar-check"></i> Event Date: October 27 – 31, 2026 • Santorini, Greece (Strictly 10 Seats)
+                    </div>
+                    <a href="https://www.foundationdentalalliance.com/retreats" target="_blank" class="btn-outline-gold" style="padding: 6px 12px; font-size: 11px;">
+                        Explore Retreat Page <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 40px; flex-wrap: wrap;">
+                <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" class="btn-gold" style="padding: 14px 32px; font-size: 14px;">
+                    Get Your Private Advisory Call <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="https://www.foundationdentalalliance.com/" target="_blank" class="btn-secondary" style="padding: 14px 24px;">
+                    See The Alliance <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-num">30<span>+</span></div>
+                    <div class="stat-lbl">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">60<span>+</span></div>
+                    <div class="stat-lbl">Transitions Guided</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">20k<span>+</span></div>
+                    <div class="stat-lbl">Dentists Mentored</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">10<span>-Dentist</span></div>
+                    <div class="stat-lbl">Luxury Cohorts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO RIGHT MEDIA CARD -->
+        <div class="hero-media-card">
+            <img src="https://www.foundationdentalalliance.com/images/jim-arnold-hero.webp" alt="Dr. Jim Arnold" class="hero-img">
+            <div class="hero-media-overlay">
+                <div class="hero-quote">"True freedom in dentistry comes when your practice works for you, not the other way around."</div>
+                <div class="hero-quote-author">Dr. Jim Arnold • Founder, Foundation Dental Alliance</div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- LUXURY PRESS STRIP -->
+    <section class="press-strip-sec">
+        <div class="press-grid">
+            <div class="press-item"><i class="fa-solid fa-graduation-cap"></i> Indiana Univ. School of Dentistry</div>
+            <div class="press-item"><i class="fa-solid fa-award"></i> AACD Accredited Fellow</div>
+            <div class="press-item"><i class="fa-solid fa-newspaper"></i> Foundation Dental Newsletter</div>
+            <div class="press-item"><i class="fa-solid fa-building-columns"></i> Foundation Dental Alliance, CEO</div>
+        </div>
+    </section>
+
+    <!-- MEET DR. ARNOLD -->
+    <section class="about-sec" id="about">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">MEET DR. JIM ARNOLD</span>
+                <h2 class="sec-title">The Dentist Who Cracked The Equity Code</h2>
+                <p class="sec-desc">After 30+ years building high-producing practices, Dr. Jim Arnold didn't just retire — he reverse-engineered his success into a repeatable system that's now transforming practices across North America.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-img-wrap">
+                    <img src="https://www.foundationdentalalliance.com/images/fac-jim.jpg?v=3" alt="Dr. Jim Arnold Portrait">
+                </div>
+
+                <div class="about-flow-list">
+                    <div class="about-flow-item">
+                        <i class="fa-solid fa-award flow-icon"></i>
+                        <div>
+                            <div class="flow-title">AACD Accredited Master Clinician</div>
+                            <div class="flow-desc">Graduate of Indiana University School of Dentistry and one of only a few hundred dentists globally to earn Accreditation with the AACD, specializing in high-fee full-mouth rehabilitation.</div>
+                        </div>
+                    </div>
+
+                    <div class="about-flow-item">
+                        <i class="fa-solid fa-chart-line flow-icon"></i>
+                        <div>
+                            <div class="flow-title">$100M+ in Practice Equity Engineered</div>
+                            <div class="flow-desc">Guided multi-million dollar practice transitions, helping owners step back from the chair with maximum exit multiples — not the lowest buyer offer.</div>
+                        </div>
+                    </div>
+
+                    <div class="about-flow-item">
+                        <i class="fa-solid fa-building-columns flow-icon"></i>
+                        <div>
+                            <div class="flow-title">Founder of Foundation Dental Alliance</div>
+                            <div class="flow-desc">Built Foundation Dental Alliance, Foundation Dental Transitions, Santorini & Dubai Luxury Dental Retreats, and Foundation Mastermind to empower clinic owners.</div>
+                        </div>
+                    </div>
+
+                    <div class="about-flow-item">
+                        <i class="fa-solid fa-newspaper flow-icon"></i>
+                        <div>
+                            <div class="flow-title">Author of Foundation Dental Newsletter</div>
+                            <div class="flow-desc">Publisher of the weekly Foundation Dental Newsletter on LinkedIn and YouTube host educating over 20,000 clinic owners on clinical efficiency and exit strategy.</div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Redirect Buttons -->
+                    <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                        <a href="https://www.foundationdentalalliance.com/" target="_blank" class="btn-outline-gold" style="padding: 12px 24px; font-size: 13.5px;">
+                            Explore Foundation Dental Alliance <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/arnoldjim/" target="_blank" class="btn-secondary" style="padding: 12px 24px; font-size: 13.5px;">
+                            <i class="fa-brands fa-linkedin"></i> Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE 4 PILLARS -->
+    <section class="pillars-sec" id="pillars">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">THE ALLIANCE ADVANTAGE</span>
+                <h2 class="sec-title">4 Pillars That Change Everything</h2>
+                <p class="sec-desc">Most dentists work harder every year and earn less equity. These 4 pillars flip that equation — permanently.</p>
+            </div>
+
+            <div class="pillars-editorial-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-editorial-item">
+                    <div>
+                        <div class="pillar-big-num">01</div>
+                        <div class="pillar-item-title">Stop Leaving Money on the Table</div>
+                        <div class="pillar-item-desc">Restructure fees, case presentation, and overhead so your practice actually makes money — not just revenue. We target 25–31% EBITDA margins with precision.</div>
+                    </div>
+                    <div>
+                        <a href="https://foundationdentalmastermind.com/" target="_blank" class="btn-outline-gold" style="padding: 8px 16px; font-size: 11.5px;">
+                            Explore Mastermind <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-editorial-item">
+                    <div>
+                        <div class="pillar-big-num">02</div>
+                        <div class="pillar-item-title">Run Your Practice Without Running Yourself</div>
+                        <div class="pillar-item-desc">Install clinical SOPs that empower associates to deliver excellent care while you step back. Your clinic grows. Your chair time shrinks. Your freedom expands.</div>
+                    </div>
+                    <div>
+                        <a href="https://www.foundationdentalalliance.com/" target="_blank" class="btn-outline-gold" style="padding: 8px 16px; font-size: 11.5px;">
+                            Explore Frameworks <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-editorial-item">
+                    <div>
+                        <div class="pillar-big-num">03</div>
+                        <div class="pillar-item-title">Strategy at Sea — Santorini &amp; Dubai</div>
+                        <div class="pillar-item-desc">10 dentists. 5 days. Private yacht. World-class CE. These retreats are the most productive weeks of your career, designed for high-level networking and growth.</div>
+                    </div>
+                    <div>
+                        <a href="https://www.foundationdentalalliance.com/retreats" target="_blank" class="btn-outline-gold" style="padding: 8px 16px; font-size: 11.5px;">
+                            Explore Retreats <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="pillar-editorial-item">
+                    <div>
+                        <div class="pillar-big-num">04</div>
+                        <div class="pillar-item-title">Sell for What Your Practice Is Actually Worth</div>
+                        <div class="pillar-item-desc">Don't accept the first DSO offer. Through QofE audits and multi-buyer bidding, we help you command 6.5x–7.5x EBITDA — not the market average.</div>
+                    </div>
+                    <div>
+                        <a href="https://www.foundationdentalalliance.com/" target="_blank" class="btn-outline-gold" style="padding: 8px 16px; font-size: 11.5px;">
+                            Explore Exit Strategy <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICIAL WEBSITES SHOWCASE -->
+    <section class="official-sites-sec" id="official-sites">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">OFFICIAL PLATFORMS & LINKS</span>
+                <h2 class="sec-title">Explore Dr. Jim Arnold's Ventures</h2>
+                <p class="sec-desc">Your gateway to the tools, mastermind groups, luxury retreats, and newsletter insights engineered to transform your dental career.</p>
+            </div>
+
+            <div class="sites-grid">
+                <!-- Site 1 -->
+                <div class="site-card">
+                    <div>
+                        <div class="site-icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <div class="site-title">Foundation Dental Alliance</div>
+                        <div class="site-desc">The official corporate hub for leadership, scaling frameworks, and practice transition strategy.</div>
+                    </div>
+                    <div>
+                        <a href="https://www.foundationdentalalliance.com/" target="_blank" class="site-btn">
+                            Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Site 2 -->
+                <div class="site-card">
+                    <div>
+                        <div class="site-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                        <div class="site-title">Luxury Dental Retreats</div>
+                        <div class="site-desc">Exclusive 5-day retreats in Santorini and Dubai. Peer-level boardroom sessions and 18+ CE hours in paradise.</div>
+                    </div>
+                    <div>
+                        <a href="https://www.foundationdentalalliance.com/retreats" target="_blank" class="site-btn">
+                            Explore Retreats <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Site 3 -->
+                <div class="site-card">
+                    <div>
+                        <div class="site-icon"><i class="fa-solid fa-newspaper"></i></div>
+                        <div class="site-title">Foundation Dental Newsletter</div>
+                        <div class="site-desc">Weekly LinkedIn & email publication sharing practice equity strategies, case presentation tips, and DSO exit insights.</div>
+                    </div>
+                    <div>
+                        <a href="https://www.linkedin.com/in/arnoldjim/" target="_blank" class="site-btn">
+                            Read Newsletter <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACULTY ROSTER -->
+    <section class="team-sec" id="team">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">EXECUTIVE FACULTY TEAM</span>
+                <h2 class="sec-title">The People Behind The Results</h2>
+                <p class="sec-desc">Every mentor in this room has built, scaled, or sold a multi-million dollar practice. No theory. No fluff. Only people who've done it.</p>
+            </div>
+
+            <div class="team-editorial-grid">
+                <!-- Member 1 -->
+                <div class="team-member-item">
+                    <img src="https://www.foundationdentalalliance.com/images/fac-jim.jpg?v=3" alt="Dr. Jim Arnold" class="team-portrait">
+                    <div class="team-info-box">
+                        <div class="team-member-name">Dr. Jim Arnold, DDS</div>
+                        <div class="team-member-role">Founder & Equity Architect</div>
+                        <div class="team-member-bio">30+ years in practice, AACD Accredited Fellow, and founder of Foundation Dental Alliance mentoring over 20,000 clinic owners.</div>
+                        <div class="team-member-tags">
+                            <span class="team-tag">AACD Fellow</span>
+                            <span class="team-tag">EBITDA Scaling</span>
+                            <span class="team-tag">QofE Exit Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="team-member-item">
+                    <img src="https://www.foundationdentalalliance.com/images/fac-garg.jpg" alt="Dr. Rajan Garg" class="team-portrait">
+                    <div class="team-info-box">
+                        <div class="team-member-name">Dr. Rajan Garg, DDS</div>
+                        <div class="team-member-role">Faculty Restorative Master</div>
+                        <div class="team-member-bio">Implant & full-mouth rehabilitation pioneer leading advanced clinical boardroom modules and case presentation frameworks.</div>
+                        <div class="team-member-tags">
+                            <span class="team-tag">Implant Pioneer</span>
+                            <span class="team-tag">Full-Mouth Rehab</span>
+                            <span class="team-tag">High-Fee Cases</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="team-member-item">
+                    <img src="https://www.foundationdentalalliance.com/images/fac-buske.jpg" alt="Dr. Steve Buske" class="team-portrait">
+                    <div class="team-info-box">
+                        <div class="team-member-name">Dr. Steve Buske, DDS</div>
+                        <div class="team-member-role">Transitions Specialist</div>
+                        <div class="team-member-bio">Multi-practice owner specializing in practice valuation, DSO multi-bidding, Quality of Earnings, and exit negotiation.</div>
+                        <div class="team-member-tags">
+                            <span class="team-tag">DSO Multi-Bidding</span>
+                            <span class="team-tag">Multi-Bid Exits</span>
+                            <span class="team-tag">Valuation Lead</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="team-member-item">
+                    <img src="https://www.foundationdentalalliance.com/images/fac-desmond.jpg" alt="Dr. Desmond" class="team-portrait">
+                    <div class="team-info-box">
+                        <div class="team-member-name">Dr. Desmond, DDS</div>
+                        <div class="team-member-role">Executive Faculty Mentor</div>
+                        <div class="team-member-bio">Master clinician dedicated to associate doctor development, turnkey clinical SOPs, and daily chairside efficiency.</div>
+                        <div class="team-member-tags">
+                            <span class="team-tag">Turnkey SOPs</span>
+                            <span class="team-tag">Associate Scaling</span>
+                            <span class="team-tag">Clinical SOPs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="https://www.foundationdentalalliance.com/" target="_blank" class="btn-outline-gold">
+                    View Complete Faculty Roster <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10/10 EXECUTIVE TESTIMONIAL SPOTLIGHT (TRUSTED BY AMBITIOUS PRACTICE OWNERS) -->
+    <section class="alumni-sec" id="alumni">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">ALUMNI & CLIENT NETWORK</span>
+                <h2 class="sec-title">Trusted By Ambitious Practice Owners</h2>
+                <p class="sec-desc">Real results from practice owners who transformed their EBITDA, scaled clinical SOPs, and built high-equity exit strategies with Dr. Jim Arnold.</p>
+            </div>
+
+            <div class="alumni-spotlight-grid">
+                <!-- Testimonial 1 -->
+                <div class="alumni-spotlight-item">
+                    <div>
+                        <div class="alumni-card-top">
+                            <div class="alumni-stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="alumni-quote-mark"><i class="fa-solid fa-quote-left"></i></div>
+                        </div>
+                        <div class="alumni-spotlight-text">"Dr. Jim Arnold showed me how to align my clinical team and scale high-ticket restorative cases with true executive clarity."</div>
+                    </div>
+                    <div>
+                        <div class="alumni-author-row">
+                            <img src="https://www.foundationdentalalliance.com/images/testimonial-dua-poster.jpg?v=2" alt="Dr. Dua Farhoud" class="alumni-author-img">
+                            <div>
+                                <div class="alumni-author-name">Dr. Dua Farhoud, DDS</div>
+                                <div class="alumni-author-title">Aesthetic Dentistry Owner • Dubai Alumni</div>
+                            </div>
+                        </div>
+                        <div class="alumni-result-badge"><i class="fa-solid fa-circle-check"></i> High-Ticket Case Growth</div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="alumni-spotlight-item">
+                    <div>
+                        <div class="alumni-card-top">
+                            <div class="alumni-stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="alumni-quote-mark"><i class="fa-solid fa-quote-left"></i></div>
+                        </div>
+                        <div class="alumni-spotlight-text">"The boardroom sessions opened my eyes to EBITDA engineering. It’s the highest-ROI week I’ve spent in 15 years of practice."</div>
+                    </div>
+                    <div>
+                        <div class="alumni-author-row">
+                            <img src="https://www.foundationdentalalliance.com/images/testimonial-roxanne-poster.jpg?v=2" alt="Dr. Roxanne Gascogne" class="alumni-author-img">
+                            <div>
+                                <div class="alumni-author-name">Dr. Roxanne Gascogne, DDS</div>
+                                <div class="alumni-author-title">Endodontics Specialist • Dubai Alumni</div>
+                            </div>
+                        </div>
+                        <div class="alumni-result-badge"><i class="fa-solid fa-circle-check"></i> Expanded EBITDA Margins</div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="alumni-spotlight-item">
+                    <div>
+                        <div class="alumni-card-top">
+                            <div class="alumni-stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="alumni-quote-mark"><i class="fa-solid fa-quote-left"></i></div>
+                        </div>
+                        <div class="alumni-spotlight-text">"Having Dr. Arnold and Brian Mans evaluate my practice valuation helped me add $850k in equity before starting DSO negotiations."</div>
+                    </div>
+                    <div>
+                        <div class="alumni-author-row">
+                            <img src="https://www.foundationdentalalliance.com/images/testimonial-zaidi-poster.jpg?v=2" alt="Dr. Hasan Zaidi" class="alumni-author-img">
+                            <div>
+                                <div class="alumni-author-name">Dr. Hasan Zaidi, DDS</div>
+                                <div class="alumni-author-title">Multi-Clinic Owner • Mastermind Alumni</div>
+                            </div>
+                        </div>
+                        <div class="alumni-result-badge"><i class="fa-solid fa-circle-check"></i> +$850k Equity Value Added</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- SECTION 6: RETREAT EXPERIENCE PHOTO GALLERY -->
+    <section class="gallery-sec" id="gallery">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">LUXURY RETREAT EXPERIENCE</span>
+                <h2 class="sec-title">Where Dentistry Meets Perspective</h2>
+                <p class="sec-desc">Explore highlights from our private yacht charters, executive roundtable dinners, and luxury villa sessions.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://www.foundationdentalalliance.com/images/ldr-yacht.jpg" alt="Private Yacht Charter" class="img-catamaran">
+                    <div class="gallery-caption">Santorini Private Catamaran Charter</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.foundationdentalalliance.com/images/ldr-problem.jpg" alt="Executive Dinner" class="img-dinner">
+                    <div class="gallery-caption">Executive Boardroom Roundtable Dinner</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.foundationdentalalliance.com/images/ldr-sunset.jpg" alt="Sunset Discussion" class="img-sunset">
+                    <div class="gallery-caption">Oia Sunset Peer Strategy Session</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.foundationdentalalliance.com/images/ldr-banner-night.jpg" alt="Cliffside Villa" class="img-villa">
+                    <div class="gallery-caption">5-Star Cliffside Resort Venue</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://www.foundationdentalalliance.com/retreats" target="_blank" class="btn-gold" style="padding: 14px 30px;">
+                    Explore Santorini 2026 Retreat Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: MULTI-TAB VENTURES ECOSYSTEM -->
+    <section class="eco-sec" id="ecosystem">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">ADVISORY ECOSYSTEM</span>
+                <h2 class="sec-title">Three Paths to Clinical & Financial Freedom</h2>
+                <p class="sec-desc">Choose the advisory model that matches your current practice revenue and long-term exit timeline.</p>
+            </div>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('mastermind')">
+                    <i class="fa-solid fa-users-gear"></i> Foundation Mastermind
+                </button>
+                <button class="tab-btn" onclick="switchTab('retreats')">
+                    <i class="fa-solid fa-plane-departure"></i> Luxury Retreats (Santorini/Dubai)
+                </button>
+                <button class="tab-btn" onclick="switchTab('transitions')">
+                    <i class="fa-solid fa-handshake"></i> Practice Transitions & Sales
+                </button>
+            </div>
+
+            <!-- TAB 1 -->
+            <div class="tab-content active" id="tab-mastermind">
+                <div class="eco-grid">
+                    <div>
+                        <h3 class="eco-h3">Foundation Dental Mastermind</h3>
+                        <p class="eco-p">An elite 1-year private advisory circle for ambitious clinic owners looking to scale EBITDA, streamline associate doctors, and remove themselves from daily chairside dependency.</p>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-check"></i> Monthly 1-on-1 & Group Advisory Calls with Dr. Jim Arnold</li>
+                            <li><i class="fa-solid fa-check"></i> Private Member Software Portal & SOP Library Access</li>
+                            <li><i class="fa-solid fa-check"></i> Practice EBITDA & Quality of Earnings Optimization</li>
+                        </ul>
+                        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                            <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" class="btn-gold" style="padding: 14px 28px;">
+                                Apply for Mastermind Boardroom <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://foundationdentalmastermind.com/" target="_blank" class="btn-outline-gold" style="padding: 14px 24px;">
+                                Explore Mastermind Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="eco-media-box">
+                        <img src="https://www.foundationdentalalliance.com/images/card-mastermind.jpg" alt="Foundation Mastermind">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2 -->
+            <div class="tab-content" id="tab-retreats">
+                <div class="eco-grid">
+                    <div>
+                        <h3 class="eco-h3">Luxury Dental Retreats<br/>(Santorini & Dubai)</h3>
+                        <p class="eco-p">5-day immersive luxury experiences combining high-stakes practice strategy with private yacht charters, five-star dining, and honest peer conversations.</p>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-check"></i> 18 Accredited Continuing Education (CE) Hours</li>
+                            <li><i class="fa-solid fa-check"></i> Strictly 10 Seats to Ensure Deep Executive Access</li>
+                        </ul>
+                        <a href="https://www.foundationdentalalliance.com/retreats" target="_blank" class="btn-gold" style="padding: 14px 28px;">
+                            View Santorini Retreat Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <div class="eco-media-box">
+                        <img src="https://www.foundationdentalalliance.com/images/ldr-yacht.jpg" alt="Santorini Catamaran Yacht" style="object-fit: cover; object-position: center center;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3 -->
+            <div class="tab-content" id="tab-transitions">
+                <div class="eco-grid">
+                    <div>
+                        <h3 class="eco-h3">Foundation Dental Transitions</h3>
+                        <p class="eco-p">Don't leave 30% of your practice value on the table. Dr. Jim Arnold and Brian Mans help you engineer your EBITDA to command maximum valuation during DSO or private buyer negotiations.</p>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-check"></i> Certified Quality of Earnings (QofE) Audit</li>
+                            <li><i class="fa-solid fa-check"></i> DSO & Private Buyer Multi-Offer Negotiation</li>
+                        </ul>
+                        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                            <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" class="btn-gold" style="padding: 14px 28px;">
+                                Request Valuation Review Call <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="https://www.foundationdentalalliance.com/" target="_blank" class="btn-outline-gold" style="padding: 14px 24px;">
+                                Explore Transitions Site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="eco-media-box">
+                        <img src="https://www.foundationdentalalliance.com/images/card-transitions.jpg" alt="Practice Transitions">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM REELS & TESTIMONIALS -->
+    <section class="video-sec" id="videos">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">INSTAGRAM REELS &amp; TESTIMONIALS</span>
+                <h2 class="sec-title">Hear Directly From Retreat Alumni</h2>
+                <p class="sec-desc">Real video feedback from dentists who invested in their growth. Click any card to watch their full story.</p>
+            </div>
+
+            <div class="reel-video-grid">
+                <!-- Reel Card 1 -->
+                <div class="reel-card">
+                    <div class="reel-video-box" onclick="playLightboxVideo('https://www.foundationdentalalliance.com/images/santorini-retreat.mp4')">
+                        <img src="https://www.foundationdentalalliance.com/images/santorini-video-poster.jpg" alt="Dr. Jim Arnold Intro" style="object-position: center 20%;">
+                        <div class="play-btn-center"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="reel-info">
+                        <div class="reel-title">Dr. Jim Arnold 2-Min Overview</div>
+                        <div class="reel-sub">Founder • Luxury Dental Retreats</div>
+                    </div>
+                </div>
+
+                <!-- Reel Card 2 -->
+                <div class="reel-card">
+                    <div class="reel-video-box" onclick="playLightboxVideo('https://www.foundationdentalalliance.com/images/testimonial-dua.mp4')">
+                        <img src="https://www.foundationdentalalliance.com/images/testimonial-dua-poster.jpg?v=2" alt="Dr. Dua Farhoud" style="object-position: center 20%;">
+                        <div class="play-btn-center"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="reel-info">
+                        <div class="reel-title">Dr. Dua Farhoud, DDS</div>
+                        <div class="reel-sub">Aesthetic Dentist • Dubai Retreat</div>
+                    </div>
+                </div>
+
+                <!-- Reel Card 3 -->
+                <div class="reel-card">
+                    <div class="reel-video-box" onclick="playLightboxVideo('https://www.foundationdentalalliance.com/images/testimonial-roxanne.mp4')">
+                        <img src="https://www.foundationdentalalliance.com/images/testimonial-roxanne-poster.jpg?v=2" alt="Dr. Roxanne Gascogne" style="object-position: center 20%;">
+                        <div class="play-btn-center"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <div class="reel-info">
+                        <div class="reel-title">Dr. Roxanne Gascogne, DDS</div>
+                        <div class="reel-sub">Endodontist • Dubai Retreat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRACTICE VALUATION CALCULATOR -->
+    <section class="calc-sec" id="calculator">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">VALUATION &amp; EQUITY CALCULATOR</span>
+                <h2 class="sec-title">What Is Your Practice Worth?</h2>
+                <p class="sec-desc">Use the sliders below to estimate your current valuation — then see how Foundation EBITDA engineering could unlock significantly more equity at exit.</p>
+            </div>
+
+            <div class="calc-card">
+                <div class="slider-wrap">
+                    <div class="slider-hdr">
+                        <span>Annual Gross Revenue:</span>
+                        <span class="slider-val" id="revVal">$2,500,000</span>
+                    </div>
+                    <input type="range" id="revInput" min="800000" max="6000000" step="100000" value="2500000" oninput="updateCalc()">
+                </div>
+
+                <div class="slider-wrap">
+                    <div class="slider-hdr">
+                        <span>Current EBITDA Margin %:</span>
+                        <span class="slider-val" id="marginVal">18%</span>
+                    </div>
+                    <input type="range" id="marginInput" min="10" max="35" step="1" value="18" oninput="updateCalc()">
+                </div>
+
+                <div class="calc-res-grid">
+                    <!-- Standard Valuation -->
+                    <div class="calc-res-box">
+                        <div class="res-lbl">Standard Solo Valuation (4.5x)</div>
+                        <div class="res-num" id="valStandard">$2,025,000</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Typical single-buyer offer without QofE audit</div>
+                    </div>
+
+                    <!-- Alliance Engineered Valuation -->
+                    <div class="calc-res-box featured">
+                        <div class="res-lbl">Alliance Engineered Valuation (7.0x)</div>
+                        <div class="res-num" id="valAlliance">$3,850,000</div>
+                        <div class="res-sub" id="equityLift">+ $1,825,000 Potential Equity Lift</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 28px;">
+                    <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" class="btn-gold" style="padding: 14px 32px;">
+                        Request Certified Valuation Review Call <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ACCORDION FAQ SECTION -->
+    <section class="faq-sec" id="faq">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="sec-title">Everything You Need To Know</h2>
+                <p class="sec-desc">Answers to the most common questions about retreat registration, CE credits, EBITDA optimization, and how Dr. Jim Arnold's programs work.</p>
+            </div>
+
+            <div class="faq-grid">
+                <!-- Q1 -->
+                <details class="faq-accordion-item" open>
+                    <summary class="faq-accordion-header">
+                        Why are Luxury Dental Retreats limited strictly to 10 dentists?
+                        <div class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </summary>
+                    <div class="faq-accordion-body">
+                        Large dental conferences often lead to generic lectures where attendees remain anonymous. Limiting cohorts strictly to 10 practice owners ensures every participant receives direct, 1-on-1 executive mentoring from Dr. Jim Arnold during boardroom strategy sessions, private yacht excursions, and evening roundtable dinners.
+                    </div>
+                </details>
+
+                <!-- Q2 -->
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-header">
+                        Are Continuing Education (CE) credits included with the retreat?
+                        <div class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </summary>
+                    <div class="faq-accordion-body">
+                        Yes! Every participant earns 18 Accredited Continuing Education (CE) hours approved by AGD PACE. Course modules cover advanced restorative case presentation, EBITDA margin optimization, clinical SOP delegation, and exit engineering.
+                    </div>
+                </details>
+
+                <!-- Q3 -->
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-header">
+                        How does Dr. Jim Arnold assist with Practice Valuation & DSO Exits?
+                        <div class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </summary>
+                    <div class="faq-accordion-body">
+                        Dr. Arnold works alongside practice transition specialist Brian Mans to perform certified Quality of Earnings (QofE) audits before going to market. By optimizing fee schedules and associate delegation, we typically lift EBITDA margins up to 31% and solicit multiple competing bids from top-tier DSOs and private buyers to command 6.5x to 7.5x multiples.
+                    </div>
+                </details>
+
+                <!-- Q4 -->
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-header">
+                        What is included in the 12-Month Foundation Mastermind?
+                        <div class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </summary>
+                    <div class="faq-accordion-body">
+                        The Foundation Mastermind is an exclusive 1-year private advisory circle for ambitious clinic owners. Members receive monthly 1-on-1 strategy sessions with Dr. Jim Arnold, access to turnkey clinical & financial SOP libraries, private portal software, and priority access to our annual retreats.
+                    </div>
+                </details>
+
+                <!-- Q5 -->
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-header">
+                        Can spouse or partner attend the Santorini/Dubai retreats?
+                        <div class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </summary>
+                    <div class="faq-accordion-body">
+                        Yes! Spouses and partners are warmly invited to join all evening dinners, private luxury yacht charters, and resort social activities while doctor sessions are in progress during the morning modules.
+                    </div>
+                </details>
+
+                <!-- Q6 -->
+                <details class="faq-accordion-item">
+                    <summary class="faq-accordion-header">
+                        How do I reserve my seat or request a private consultation?
+                        <div class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></div>
+                    </summary>
+                    <div class="faq-accordion-body">
+                        You can request a direct 1-on-1 advisory session with Dr. Jim Arnold by clicking any "Book Advisory Call" button on this page. Our executive team will schedule a private discovery call to evaluate your practice goals and retreat eligibility.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <img src="https://www.foundationdentalalliance.com/images/fac-jim.jpg?v=3" alt="Dr. Jim Arnold" class="footer-logo">
+                    <span class="footer-brand-name">Dr. Jim Arnold, DDS</span>
+                </div>
+                <p class="footer-text">
+                    Dentist, AACD Accredited Fellow, and Equity Architect. Dedicated to empowering dental practice owners through EBITDA scaling, luxury retreat masterminds, and transition engineering.
+                </p>
+                <!-- Clean Icon-Only Social Buttons -->
+                <div style="display: flex; gap: 10px;">
+                    <a href="https://www.instagram.com/smilesbyarnold/" target="_blank" class="footer-icon-btn" title="Instagram (@smilesbyarnold)">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/arnoldjim/" target="_blank" class="footer-icon-btn" title="LinkedIn Profile">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@DrJimArnold" target="_blank" class="footer-icon-btn" title="YouTube Channel">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@foundationdentalalliance" target="_blank" class="footer-icon-btn" title="TikTok Channel">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Official Links</div>
+                <ul class="footer-links">
+                    <li><a href="https://www.foundationdentalalliance.com/" target="_blank">Foundation Dental Alliance</a></li>
+                    <li><a href="https://www.foundationdentalalliance.com/retreats" target="_blank">Luxury Retreats (Santorini/Dubai)</a></li>
+                    <li><a href="https://foundationdentalmastermind.com/" target="_blank">Foundation Mastermind</a></li>
+                    <li><a href="https://www.linkedin.com/in/arnoldjim/" target="_blank">Foundation Newsletter</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Social Platforms</div>
+                <ul class="footer-links">
+                    <li><a href="https://www.instagram.com/smilesbyarnold/" target="_blank">Instagram (@smilesbyarnold)</a></li>
+                    <li><a href="https://www.youtube.com/@DrJimArnold" target="_blank">YouTube Channel</a></li>
+                    <li><a href="https://www.tiktok.com/@foundationdentalalliance" target="_blank">TikTok Channel</a></li>
+                    <li><a href="https://www.linkedin.com/in/arnoldjim/" target="_blank">LinkedIn Profile</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Contact & Executive Office</div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-phone"></i> (855) 776-2272
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-envelope"></i> info@foundationdentalalliance.com
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-location-dot"></i> Valparaiso, IN / Chicago Metropolitan Area
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 Foundation Dental Alliance & Dr. Jim Arnold, DDS. All rights reserved.</div>
+            <div>Approved PACE Program Provider for FAGD/MAGD Credit.</div>
+        </div>
+    </footer>
+
+    <!-- ADVISORY MODAL -->
+    <div class="modal" id="advisoryModal">
+        <div class="modal-body">
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">Request Advisory Call</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Direct 1-on-1 consultation with Dr. Jim Arnold regarding your practice growth, retreat applications, or exit valuation.</p>
+
+            <form onsubmit="handleFormSubmit(event)">
+                <input type="text" class="form-input" placeholder="Full Name (e.g. Dr. John Smith)" required>
+                <input type="email" class="form-input" placeholder="Email Address" required>
+                <input type="tel" class="form-input" placeholder="Phone Number" required>
+                <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 12px; border-radius: 6px;">
+                    Submit Request for Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX INSTAGRAM REEL STORY VIEWER MODAL -->
+    <div class="video-modal" id="videoModal" onclick="closeVideoModal()">
+        <div class="video-modal-content" onclick="event.stopPropagation()">
+            <button class="video-modal-close" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
+            <video id="modalVideoPlayer" controls autoplay playsinline preload="metadata"></video>
+        </div>
+    </div>
+
+    <script>
+        // LUXURY PRELOADER ANIMATION WITH ORBITING SPARK
+        window.addEventListener('DOMContentLoaded', () => {
+            const progress = document.getElementById('loaderBar');
+            setTimeout(() => {
+                if (progress) progress.style.width = '100%';
+            }, 100);
+
+            setTimeout(() => {
+                const loader = document.getElementById('preloader');
+                if (loader) loader.classList.add('loaded');
+            }, 2000);
+        });
+
+        // Live Countdown Timer (Days, Hours, Mins - NO SECONDS)
+        function updateTimer() {
+            const target = new Date("October 27, 2026 09:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff > 0) {
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                document.getElementById('t-days').innerText = d;
+                document.getElementById('t-hours').innerText = h < 10 ? '0' + h : h;
+                document.getElementById('t-mins').innerText = m < 10 ? '0' + m : m;
+            }
+        }
+        setInterval(updateTimer, 5000);
+        updateTimer();
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function updateCalc() {
+            const rev = parseInt(document.getElementById('revInput').value);
+            const margin = parseInt(document.getElementById('marginInput').value);
+            
+            document.getElementById('revVal').innerText = '$' + rev.toLocaleString();
+            document.getElementById('marginVal').innerText = margin + '%';
+
+            const ebitda = rev * (margin / 100);
+            
+            // Standard Solo Valuation (4.5x multiple)
+            const standardVal = Math.round(ebitda * 4.5);
+            // Alliance Engineered Valuation (7.0x multiple with QofE)
+            const allianceVal = Math.round(ebitda * 7.0);
+            const equityLift = allianceVal - standardVal;
+
+            document.getElementById('valStandard').innerText = '$' + standardVal.toLocaleString();
+            document.getElementById('valAlliance').innerText = '$' + allianceVal.toLocaleString();
+            document.getElementById('equityLift').innerText = '+ $' + equityLift.toLocaleString() + ' Potential Equity Lift';
+        }
+        updateCalc();
+
+        function openModal() {
+            window.open("https://www.foundationdentalalliance.com/foundation-dental-mastermind-application", "_blank");
+        }
+
+        function closeModal() {
+            document.getElementById('advisoryModal').classList.remove('active');
+        }
+
+        function playLightboxVideo(videoSrc) {
+            const player = document.getElementById('modalVideoPlayer');
+            if (player) {
+                player.src = videoSrc;
+                player.load();
+                document.getElementById('videoModal').classList.add('active');
+                player.play().catch(e => console.log(e));
+            }
+        }
+
+        function closeVideoModal() {
+            const player = document.getElementById('modalVideoPlayer');
+            if (player) {
+                player.pause();
+                player.src = "";
+                document.getElementById('videoModal').classList.remove('active');
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Request submitted! Dr. Jim Arnold\'s executive team will reach out shortly.');
+            closeModal();
+        }
+
+        // HAMBURGER MOBILE MENU TOGGLE
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+
+        if (hamburger && mobileNav) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileNav.classList.toggle('open');
+            });
+        }
+
+        function closeMobileNav() {
+            if (hamburger) hamburger.classList.remove('open');
+            if (mobileNav) mobileNav.classList.remove('open');
+        }
+
+        // Close mobile nav on outside click
+        document.addEventListener('click', (e) => {
+            if (mobileNav && mobileNav.classList.contains('open')) {
+                if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+                    closeMobileNav();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
