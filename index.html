@@ -277,7 +277,7 @@
         .mobile-nav {
             display: none;
             position: fixed;
-            top: 73px;
+            top: 62px;
             left: 0;
             width: 100%;
             background: rgba(7, 9, 14, 0.98);
@@ -1840,7 +1840,7 @@
             .brand-name { font-size: 15px; }
             .brand-sub { font-size: 9px; }
             .nav-links { display: none !important; }
-            .header > div:last-child { display: none; } /* Hide CTA button */
+            .header-cta-wrap { display: none !important; } /* Hide desktop CTA button on mobile */
             .hamburger { display: flex; }
 
             .hero-sec { padding: 100px 18px 50px; gap: 28px; }
@@ -1970,7 +1970,7 @@
             <a href="#faq" class="nav-link">FAQ</a>
         </nav>
 
-        <div>
+        <div class="header-cta-wrap">
             <a href="https://www.foundationdentalalliance.com/foundation-dental-mastermind-application" target="_blank" class="btn-gold">
                 Book Advisory Call
             </a>
